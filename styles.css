@@ -1,0 +1,509 @@
+/* ============================================================
+   Angel Analyzer — Design System (Ported from 1.1.1 + Angel theme)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  width: 100%;
+  min-width: 380px;
+  /* FIX: html ต้องมี height: 100% เพื่อให้ flex chain รู้ว่า viewport สูงแค่ไหน */
+  height: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 380px;
+  /* FIX: ใช้ height: 100% + max-height: 100vh แทน height:100vh อย่างเดียว
+     เพื่อให้ SidePanel ของ Chrome คำนวณ layout ถูกต้อง */
+  height: 100%;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Sarabun', sans-serif;
+  font-weight: 400;
+  background: #F5F5F5;
+  color: #333;
+  overflow: hidden;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.premium-header {
+  background: #fff;
+  border-bottom: 2px solid #ee4d2d;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(238,77,45,0.08);
+}
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header-badge {
+  background: #ee4d2d;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 18px; /* 16 → 18 */
+  box-shadow: 0 2px 4px rgba(238,77,45,0.3);
+}
+.header-name {
+  font-size: 18px; /* 16 → 18 */
+  font-weight: 800;
+  background: linear-gradient(90deg, #ee4d2d, #ff5722);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.gradient-text-animate {
+  font-size: 13px; /* 11 → 13 */
+  font-weight: 600;
+  background: linear-gradient(270deg, #ff8c00, #ee4d2d, #ff5722, #ff8c00);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: OrangeGradient 3s ease infinite;
+}
+@keyframes OrangeGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   CONTROL PANEL
+   ============================================================ */
+.control-panel-card {
+  background: white;
+  margin: 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  border: 1px solid #e8e8e8;
+}
+.fetch-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.fetch-controls label {
+  white-space: nowrap;
+  font-size: 14px; /* 12 → 14 */
+  color: #666;
+}
+.pages-input {
+  padding: 0 8px;
+  height: 30px;
+  font-size: 15px; /* 13 → 15 */
+  border: 1px solid #ee4d2d;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font-family: 'Sarabun', sans-serif;
+}
+#keyword-input {
+  flex: 1;
+  text-align: left;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+button {
+  font-family: 'Sarabun', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+.btn-primary {
+  background: #ee4d2d;
+  color: white;
+  border: none;
+  padding: 0 14px;
+  height: 30px;
+  font-size: 15px; /* 13 → 15 */
+}
+.btn-primary:hover { background: #d73a1e; }
+.btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+
+.btn-outline {
+  background: white;
+  color: #ee4d2d;
+  border: 1px solid #ee4d2d;
+  padding: 0 10px;
+  height: 30px;
+  font-size: 14px; /* 12 → 14 */
+}
+.btn-outline:hover { background: #fff4f2; }
+
+.btn-danger {
+  background: white;
+  color: #dc3545;
+  border: 1px solid #dc3545;
+  padding: 0 10px;
+  height: 30px;
+  font-size: 14px; /* 12 → 14 */
+  width: 30px;
+}
+.btn-danger:hover { background: #dc3545; color: white; }
+
+.btn-green {
+  background: white;
+  color: #28a745;
+  border: 1px solid #28a745;
+  padding: 0 10px;
+  height: 30px;
+  font-size: 14px; /* 12 → 14 */
+}
+.btn-green:hover { background: #28a745; color: white; }
+
+.sort-btn {
+  background: white;
+  color: #555;
+  border: 1px solid #ddd;
+  padding: 6px 2px; /* ลด Padding ข้างในปุ่มให้เหลือจิ๋วเดียว */
+  min-height: 28px;
+  font-size: 12px; /* 10 → 12 */
+  border-radius: 6px;
+  transition: all 0.2s;
+  width: 100%; /* ให้ปุ่มเต็มช่อง Grid */
+}
+.sort-btn:hover { border-color: #ee4d2d; color: #ee4d2d; }
+.sort-btn.active {
+  background: #fff4f2;
+  color: #ee4d2d;
+  border-color: #ee4d2d;
+  font-weight: 700;
+}
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+#scan-progress-bar {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 12px;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  flex-shrink: 0;
+}
+#scan-progress-bar.show { display: flex; }
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px; /* 12 → 14 */
+  color: #555;
+}
+.progress-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #e8e8e8;
+  border-top-color: #ee4d2d;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.progress-track {
+  background: #f0f0f0;
+  border-radius: 99px;
+  height: 6px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ee4d2d, #ff8c00);
+  border-radius: 99px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* ============================================================
+   SORT ROW
+   ============================================================ */
+.sort-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 คอลัมน์เท่าๆ กัน */
+  gap: 4px; /* ลดระยะห่างระหว่างปุ่ม */
+  padding: 8px 6px;
+  background: white;
+  border-bottom: 1px solid #e8e8e8;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   WELCOME PAGE
+   ============================================================ */
+#welcome-sale-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  text-align: center;
+  color: #aaa;
+  gap: 10px;
+}
+.welcome-icon { font-size: 50px; }
+.welcome-title { font-size: 18px; font-weight: 700; color: #555; } /* 16 → 18 */
+.welcome-sub { font-size: 14px; line-height: 1.6; } /* 12 → 14 */
+
+/* ============================================================
+   PRODUCT LIST
+   ============================================================ */
+#product-container {
+  flex: 1;
+  /* FIX: min-height:0 คือกุญแจ — ถ้าไม่มีนี้ flex child จะไม่ยอม shrink
+     ทำให้ overflow-y: auto ไม่มีผล และการ์ดล้นออกมาใต้ bottom-toolbar */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #eee;
+  overflow-y: auto;
+  /* FIX: เพิ่ม padding-bottom ให้พอดี bottom-toolbar (48px) + FAB (60px) */
+  padding-bottom: 120px;
+}
+
+.product-row {
+  background: white;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  /* FIX: flex-shrink:0 ป้องกันการ์ดถูกบีบแบนจาก flex container */
+  flex-shrink: 0;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-left: 3px solid transparent;
+  animation: fadeSlideIn 0.3s ease forwards;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.product-row:hover {
+  background: #fff8f7;
+  border-left-color: #ee4d2d;
+}
+
+.row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.row-name {
+  font-size: 14px; /* 12 → 14 */
+  font-weight: 600;
+  color: #212529;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row-badges { display: flex; flex-wrap: wrap; gap: 3px; }
+.badge {
+  font-size: 12px; /* 10 → 12 */
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.badge-momentum { background: #fff0ed; color: #ee4d2d; border: 1px solid #fbd2cb; }
+.badge-untapped  { background: #fffde7; color: #f57f17; border: 1px solid #ffe082; }
+.badge-cross     { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+.badge-evergreen { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+
+.row-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px; /* 11 → 13 */
+  flex-wrap: wrap;
+}
+.rm-price { color: #ee4d2d; font-weight: 700; font-size: 14px; } /* 12 → 14 */
+.rm-sales { color: #666; }
+.rm-rating { color: #f57c00; }
+.rm-com {
+  background: #fff4f2;
+  color: #ee4d2d;
+  border: 1px solid #fbd2cb;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   INSIGHT DASHBOARD
+   ============================================================ */
+#insight-dashboard-container { flex-shrink: 0; }
+.insight-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px;
+  background: white;
+  border-bottom: 1px solid #e8e8e8;
+}
+.i-card {
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.i-card:hover { border-color: #ee4d2d; background: #fff5f3; transform: translateY(-1px); }
+.i-icon { font-size: 20px; } /* 18 → 20 */
+.i-info { display: flex; flex-direction: column; }
+.i-label { font-size: 12px; color: #888; } /* 10 → 12 */
+.i-val { font-size: 15px; font-weight: 700; color: #222; } /* 13 → 15 */
+
+/* ============================================================
+   DETAIL VIEW (Full screen overlay)
+   ============================================================ */
+.product-detail-view {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #f4f6f8;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;   /* clamp ที่ขอบจอ ห้ามบวม */
+  height: 100%;       /* lock ความสูงไว้ที่ viewport */
+}
+.pd-header-nav {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  background: white;
+  border-bottom: 2px solid #ee4d2d;
+  flex-shrink: 0;
+}
+.pd-back-icon {
+  background: none;
+  border: none;
+  font-size: 20px; /* 18 → 20 */
+  cursor: pointer;
+  color: #ee4d2d;
+  padding: 0 10px 0 0;
+}
+.pd-header-title { font-size: 17px; font-weight: 700; flex: 1; } /* 15 → 17 */
+.pd-content {
+  flex: 1;
+  min-height: 0;      /* KEY: ไม่มีบรรทัดนี้ flex child จะไม่ยอม shrink → scroll ไม่ทำงาน */
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pd-product-summary {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.pds-name { font-size: 15px; font-weight: 600; margin-bottom: 5px; line-height: 1.4; } /* 13 → 15 */
+.pds-price { font-size: 17px; font-weight: 700; color: #ee4d2d; } /* 15 → 17 */
+.pd-stats-row { display: flex; gap: 8px; }
+.pds-badge {
+  flex: 1; text-align: center; padding: 10px;
+  border-radius: 8px; font-weight: 700; font-size: 14px; /* 12 → 14 */
+}
+.pds-badge.green { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+.pds-badge.orange { background: #fff0ed; color: #ee4d2d; border: 1px solid #ffccbc; }
+
+.ai-script-section {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.ai-script-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e8e8e8;
+  font-weight: 700;
+  font-size: 15px; /* 13 → 15 */
+}
+.ai-copy-btn {
+  background: #e9ecef;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 14px; /* 12 → 14 */
+  cursor: pointer;
+}
+.ai-copy-btn:hover { background: #dee2e6; }
+.ai-script-box {
+  flex: 1;
+  width: 100%;
+  min-height: 200px;
+  border: none;
+  padding: 14px;
+  font-size: 15px; /* 13 → 15 */
+  line-height: 1.6;
+  color: #333;
+  resize: none;
+  font-family: 'Sarabun', sans-serif;
+}
+.ai-script-box:focus { outline: none; }
+.pd-btn-outline {
+  display: block;
+  background: white;
+  border: 1px solid #ee4d2d;
+  color: #ee4d2d;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pd-btn-outline:hover { background: #fff4f2; }
+
+/* ============================================================
+   BOTTOM TOOLBAR
+   ============================================================ */
+.bottom-toolbar {
+  background: white;
+  border-top: 1px solid #e8e8e8;
+  padding: 6px 10px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+  /* FIX: เปลี่ยนจาก sticky เป็น relative — sticky ใน flex column ไม่ทำงานอย่างที่คาด
+     ใช้ flex-shrink:0 แทน เพื่อให้ toolbar ติดก้นของ flex column เสมอ */
+  position: relative;
+  z-index: 50;
+}

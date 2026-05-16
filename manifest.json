@@ -1,0 +1,82 @@
+{
+   "manifest_version": 3,
+   "name": "AFFILIATE ANGEL SCANNER",
+   "version": "1.0.1",
+   "description": "Affiliate Insight เจาะลึกสถิติหลังบ้าน Shopee ข้อมูลประเมินผลตอบแทนและกลยุทธ์การตลาด (Affiliate ROI Report)",
+   "icons": {
+      "16":  "icons/icon16.png",
+      "32":  "icons/icon32.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+   },
+
+   "action": {
+      "default_icon": {
+         "16": "icons/icon16.png",
+         "32": "icons/icon32.png",
+         "48": "icons/icon48.png",
+         "128": "icons/icon128.png"
+      }
+   },
+
+   "background": {
+      "service_worker": "background.js"
+   },
+
+   "side_panel": {
+      "default_path": "popup.html"
+   },
+
+   "permissions": [
+      "storage",
+      "sidePanel",
+      "tabs",
+      "activeTab",
+      "scripting",
+      "system.cpu",
+      "system.memory"
+   ],
+
+   "host_permissions": [
+      "https://ggwghjxsdgojcgzsazuj.supabase.co/*",
+      "https://shopee.co.th/*",
+      "https://affiliate.shopee.co.th/*",
+      "https://cf.shopee.co.th/*"
+      ],
+
+   "content_scripts": [
+      {
+         "js": ["capture.js"],
+         "matches": [
+            "https://shopee.co.th/*",
+            "https://affiliate.shopee.co.th/*"
+         ],
+         "run_at": "document_start",
+         "world": "MAIN"
+      },
+      {
+         "js": ["content.js"],
+         "matches": [
+            "https://shopee.co.th/*",
+            "https://affiliate.shopee.co.th/*"
+         ],
+         "run_at": "document_idle"
+      }
+   ],
+
+   "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self';"
+   },
+
+   "web_accessible_resources": [
+      {
+         "matches": [
+            "https://shopee.co.th/*"
+         ],
+         "resources": [
+            "capture.js",
+            "icons/*.png"
+         ]
+      }
+   ]
+}

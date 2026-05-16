@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <title>Angel Analyzer Lite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ====== LICENSE OVERLAY (device lock) ====== -->
+  <div id="license-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.98); z-index:9999; flex-direction:column; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; font-family:'Sarabun',sans-serif;">
+    <div style="text-align:center; max-width:280px; width:100%;">
+      <div style="font-size:40px; margin-bottom:8px;">🧚</div>
+      <div style="font-size:17px; font-weight:800; color:#ee4d2d; margin-bottom:4px;">Affiliate Angel LITE</div>
+      <div style="font-size:12px; color:#888; margin-bottom:20px;">กรอก License Key เพื่อเริ่มใช้งาน</div>
+      <input id="license-input" type="text" placeholder="ANGEL-XXXX-XXXX-XXXX"
+        style="width:100%; padding:10px 12px; border:2px solid #ee4d2d; border-radius:8px; font-size:13px; text-align:center; outline:none; margin-bottom:10px; box-sizing:border-box; font-family:'Sarabun',sans-serif;" />
+      <button id="license-submit-btn"
+        style="width:100%; padding:10px; background:#ee4d2d; color:white; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; font-family:'Sarabun',sans-serif;">
+        ✅ เปิดใช้งาน
+      </button>
+      <div id="license-error" style="color:#ff4d4f; font-size:12px; margin-top:10px; display:none;"></div>
+      <div style="margin-top:16px;">
+        <a href="https://www.facebook.com/share/p/1CaS2bALLK/" target="_blank"
+          style="display:block; width:100%; padding:10px; background:#1877f2; color:white; border:none; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Sarabun',sans-serif; text-decoration:none; text-align:center; box-sizing:border-box;">
+          🎁 แชร์โพสต์นี้ → รับ Key ฟรี
+        </a>
+        <div style="font-size:13px; color:#555; margin-top:10px; line-height:1.8;">
+          1️⃣ แชร์โพสต์ไปที่ feed ตัวเอง<br>
+          2️⃣ ทัก inbox เพจ <b style="color:#1877f2;">Affiliate Angel Pro</b><br>
+          3️⃣ ส่งลิงก์ที่แชร์มาให้เรา → รับ Key ทันที
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== QUOTA EXCEEDED OVERLAY ====== -->
+  <div id="quota-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.98); z-index:9999; flex-direction:column; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; font-family:'Sarabun',sans-serif;">
+    <div style="text-align:center; max-width:280px; width:100%;">
+      <div style="font-size:40px; margin-bottom:8px;">⏰</div>
+      <div style="font-size:17px; font-weight:800; color:#ee4d2d; margin-bottom:4px;">ใช้งานครบ 5 ครั้งวันนี้แล้ว</div>
+      <div style="font-size:12px; color:#888; margin-bottom:16px;">กลับมาพรุ่งนี้ หรืออัปเกรดเป็น Pro สแกนไม่จำกัด</div>
+
+      <div style="background:#f8f9fa; border-radius:8px; padding:12px; margin-bottom:16px; text-align:left;">
+        <div style="font-size:11px; font-weight:700; color:#555; margin-bottom:8px;">Pro ได้เพิ่มอีก:</div>
+        <div style="font-size:12px; color:#333; line-height:2.1;">
+          ✅ สแกนไม่จำกัดครั้ง<br>
+          ✅ Commission จริงจาก Shopee (ไม่ใช่ประมาณ 15%)<br>
+          ✅ Sales Velocity 🔥📊📉<br>
+          ✅ 5 ไอเดีย content ต่อสินค้า<br>
+          ✅ แนะนำ Platform ที่เหมาะสม
+        </div>
+      </div>
+
+      <a href="https://m.me/AffiliateAngelPro" target="_blank"
+        style="display:block; width:100%; padding:10px; background:#ee4d2d; color:white; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; margin-bottom:8px; font-family:'Sarabun',sans-serif; text-decoration:none; text-align:center; box-sizing:border-box;">
+        🚀 อัปเกรด PRO ทาง Messenger →
+      </a>
+      <a href="https://www.facebook.com/AffiliateAngelPro" target="_blank"
+        style="display:block; width:100%; padding:10px; background:white; color:#1877f2; border:2px solid #1877f2; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; margin-bottom:12px; font-family:'Sarabun',sans-serif; text-decoration:none; text-align:center; box-sizing:border-box;">
+        👍 ติดตามเพจ Affiliate Angel Pro
+      </a>
+      <div style="font-size:11px; color:#bbb;">รีเซ็ตอัตโนมัติพรุ่งนี้ เวลา 00:00 น.</div>
+    </div>
+  </div>
+
+  <!-- ====== PREMIUM HEADER ====== -->
+  <div class="premium-header">
+    <div style="display:flex; flex-direction:column; gap:1px;">
+      <div class="header-title">
+        <span class="header-badge">A</span>
+        <span class="header-name">AFFILIATE ANGEL LITE</span>
+      </div>
+      <div class="gradient-text-animate">ตัวช่วยสแกนหาสินค้านางฟ้าของชาวนายหน้า 🚀</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button id="export-csv-btn" class="btn-outline" title="Export CSV"
+        style="height:26px; font-size:12px; padding:0 8px;">CSV</button>
+      <a href="https://m.me/AffiliateAngelPro" target="_blank"
+        style="height:26px; display:flex; align-items:center; padding:0 8px; background:#ee4d2d; border-radius:6px; color:white; font-size:11px; font-weight:700; text-decoration:none; white-space:nowrap;">
+        🚀 PRO
+      </a>
+      <span id="conn-status" style="font-size:11px; color:#28a745;">🟢 พร้อม</span>
+    </div>
+  </div>
+
+  <!-- ====== CONTROL PANEL ====== -->
+  <div class="control-panel-card">
+
+    <!-- Row 1: Search input + Open Shopee -->
+    <div class="fetch-controls">
+      <label>ค้นหา :</label>
+      <input type="text" id="keyword-input" class="pages-input" placeholder="กรอกชื่อสินค้าหรือร้าน..." />
+      <button id="open-shopee-btn" class="open-shopee-btn" title="ไปหน้า Shopee">GO</button>
+    </div>
+
+    <!-- Row 2: Affiliate ID -->
+    <div
+      style="background:#fff4f2; border:1px solid #fbd2cb; padding:6px 10px; border-radius:8px; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+      <span style="font-size:10px; font-weight:bold; color:#ee4d2d; white-space:nowrap;">Affiliate ID :</span>
+      <input type="text" id="affiliate-id-input" placeholder="เลขไอดี 10-15 หลัก..."
+        style="flex:1; font-size:11px; padding:3px 6px; border:1px solid #ddd; border-radius:4px; outline:none;" />
+      <span style="font-size:9px; color:#999;">(ใส่เพื่อแปลงคลิก)</span>
+    </div>
+
+    <!-- Row 3: Scan Controls -->
+    <div class="fetch-controls">
+      <button id="load-pages-btn" class="btn-primary" style="flex:2;">🔥 สแกน</button>
+      <button id="pause-scan-btn"
+        style="display:none; flex:1.2; height:32px; background:#fff3cd; border:1px solid #ffc107; color:#856404; border-radius:6px; font-size:13px; font-weight:700; cursor:pointer;">
+        ⏸ หยุด
+      </button>
+      <div
+        style="background:#f8f9fa; border:1px solid #ddd; padding:0 6px; border-radius:6px; height:32px; display:flex; align-items:center; gap:3px;">
+        <span style="font-size:10px; color:#666;">จำนวน:</span>
+        <select id="scan-pages-select"
+          style="font-size:11px; border:none; background:transparent; font-weight:bold; color:#ee4d2d; cursor:pointer; padding:0;">
+          <option value="3">3 หน้า</option>
+          <option value="5" selected>5 หน้า</option>
+        </select>
+      </div>
+      <button id="clear-btn" class="btn-danger" title="ล้างข้อมูล">🗑️</button>
+    </div>
+
+    <!-- Row 4: Quota indicator -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+      <div style="font-size:11px; color:#888;">
+        สแกนวันนี้ <span id="quota-used" style="font-weight:700; color:#ee4d2d;">0</span><span style="color:#bbb;">/5</span>
+      </div>
+      <a id="group-link-btn" href="https://www.facebook.com/AffiliateAngelPro" target="_blank" style="font-size:11px; color:#1877f2; font-weight:700; text-decoration:none;">👍 ติดตามเพจรับ tip ฟรี</a>
+    </div>
+
+  </div>
+
+  <!-- ====== COOLDOWN WARNING BANNER ====== -->
+  <div style="background:#fff3cd; border:1px solid #ffc107; border-radius:8px; margin:0 0 10px 0; padding:8px 12px; display:flex; align-items:flex-start; gap:8px;">
+    <span style="font-size:18px; flex-shrink:0;">⏱️</span>
+    <div>
+      <div style="font-size:12px; font-weight:700; color:#856404; margin-bottom:2px;">แนะนำ: เว้นช่วงสัก 5 นาที ก่อนสแกนรอบใหม่</div>
+      <div style="font-size:11px; color:#7a5800; line-height:1.5;">
+        การสแกนต่อเนื่องบ่อยๆ อาจทำให้ Shopee ตรวจพบและขอยืนยันตัวตน (CAPTCHA)
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== ANGEL CRITERIA INFO (collapsible) ====== -->
+  <div id="criteria-bar" style="background:#fff8f7; border-bottom:1px solid #fbd2cb; flex-shrink:0;">
+    <div id="criteria-toggle"
+      style="display:flex; justify-content:space-between; align-items:center; padding:7px 12px; cursor:pointer; user-select:none;">
+      <span style="font-size:12px; font-weight:700; color:#ee4d2d;">ℹ️ เงื่อนไขคัดสินค้านางฟ้า 4 รูปแบบ</span>
+      <span id="criteria-arrow" style="font-size:12px; color:#ee4d2d;">▼</span>
+    </div>
+    <div id="criteria-content" style="display:none; padding:0 12px 10px 12px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+
+        <div style="background:white; border:1px solid #fbd2cb; border-radius:6px; padding:8px;">
+          <div style="font-size:11px; font-weight:700; color:#ee4d2d; margin-bottom:4px;">🚀 ดาวรุ่ง พุ่งแรง</div>
+          <div style="font-size:10px; color:#555; line-height:1.6;">
+            อายุสินค้า <b>30–180 วัน</b><br>
+            + ยอดขาย 30 วัน &gt; ค่าเฉลี่ย × <b>1.5</b><br>
+            <span style="color:#aaa;">→ ของใหม่ที่กำลังพุ่ง</span>
+          </div>
+        </div>
+
+        <div style="background:white; border:1px solid #ffe082; border-radius:6px; padding:8px;">
+          <div style="font-size:11px; font-weight:700; color:#f57f17; margin-bottom:4px;">💎 เพชรในตม</div>
+          <div style="font-size:10px; color:#555; line-height:1.6;">
+            ร้านทั่วไป (ไม่ใช่ Mall)<br>
+            + ขาย &gt; <b>100 ชิ้น/เดือน</b><br>
+            + รีวิว &lt; <b>50 อัน</b><br>
+            <span style="color:#aaa;">→ ขายดีแต่ยังไม่ดัง</span>
+          </div>
+        </div>
+
+        <div style="background:white; border:1px solid #90caf9; border-radius:6px; padding:8px;">
+          <div style="font-size:11px; font-weight:700; color:#1565c0; margin-bottom:4px;">📦 นำเข้าไร้คู่แข่ง</div>
+          <div style="font-size:10px; color:#555; line-height:1.6;">
+            รายได้ 30 วัน &gt; <b>฿100,000</b><br>
+            + สินค้ามาจาก <b>ต่างประเทศ</b><br>
+            <span style="color:#aaa;">→ ทำเงินสูง คู่แข่งน้อย</span>
+          </div>
+        </div>
+
+        <div style="background:white; border:1px solid #a5d6a7; border-radius:6px; padding:8px;">
+          <div style="font-size:11px; font-weight:700; color:#2e7d32; margin-bottom:4px;">🤑 กินยาวๆ</div>
+          <div style="font-size:10px; color:#555; line-height:1.6;">
+            อายุ &gt; <b>365 วัน</b><br>
+            + ขาย &gt; <b>300 ชิ้น/เดือน</b><br>
+            + ดาว &ge; <b>4.8</b><br>
+            <span style="color:#aaa;">→ ขายได้ตลอดปี</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div id="scan-progress-bar">
+    <div class="progress-header">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <div class="progress-spinner"></div>
+        <span id="progress-label">กำลังสแกน...</span>
+      </div>
+      <span id="progress-pct" style="font-weight:700; color:#ee4d2d;">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- ====== SORT PILLS ====== -->
+  <div id="sort-pill-row" style="display:flex; gap:4px; flex-wrap:nowrap; overflow-x:auto; padding:6px 10px 2px; flex-shrink:0;">
+    <button class="sort-pill active" data-sort="sales" data-dir="desc" style="white-space:nowrap;">🔥 ขาย <span class="sort-arrow">▼</span></button>
+    <button class="sort-pill" data-sort="revenue" data-dir="desc" style="white-space:nowrap;">💸 รายได้ <span class="sort-arrow"></span></button>
+    <button class="sort-pill" data-sort="rating" data-dir="desc" style="white-space:nowrap;">⭐ ดาว <span class="sort-arrow"></span></button>
+    <button class="sort-pill" data-sort="price" data-dir="desc" style="white-space:nowrap;">💰 ราคา <span class="sort-arrow"></span></button>
+  </div>
+
+  <!-- ====== FILTER ROW ====== -->
+  <div style="display:flex; gap:4px; margin:4px 10px 8px; align-items:center; height:34px;">
+    <button id="filter-angel" class="filter-chip" data-filter="angel"
+      style="flex:1; font-size:13px; padding:0; border-radius:6px;">✨ นางฟ้า</button>
+    <button id="filter-top10" class="filter-chip" data-filter="top10"
+      style="flex:1; font-size:13px; padding:0; border-radius:6px;">🏆 Top 10</button>
+    <button id="sweep-top5-btn"
+      style="flex:1.5; font-size:13px; font-weight:bold; background:#ee4d2d; color:#fff; border:none; border-radius:6px; cursor:pointer;">💰 กวาด 5 ท็อป</button>
+  </div>
+
+  <style>
+    #sort-pill-row::-webkit-scrollbar { display: none; }
+    .sort-pill {
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 14px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #555;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Sarabun', sans-serif;
+      transition: all 0.15s;
+    }
+    .sort-pill.active {
+      background: #ee4d2d;
+      color: #fff;
+      border-color: #ee4d2d;
+    }
+    .sort-pill .sort-arrow { font-size: 10px; margin-left: 1px; }
+  </style>
+
+  <!-- ====== INSIGHT DASHBOARD ====== -->
+  <div id="insight-dashboard-container" style="display:none;"></div>
+
+  <!-- ====== WELCOME PAGE ====== -->
+  <div id="welcome-sale-page">
+    <div class="welcome-icon">🧚‍♀️</div>
+    <div class="welcome-title">ยังไม่มีข้อมูลสินค้า</div>
+    <div class="welcome-sub">
+      กรอกชื่อสินค้าหรือร้านค้าด้านบน<br>
+      กด "เปิด Shopee" แล้วรอให้หน้าโหลดเสร็จ<br>
+      จากนั้นกด "สแกน" เพื่อให้บอทสแกนให้
+    </div>
+    <a href="https://m.me/AffiliateAngelPro" target="_blank"
+      style="display:inline-block; margin-top:16px; padding:10px 20px; background:#ee4d2d; color:white; border-radius:8px; font-size:13px; font-weight:700; text-decoration:none;">
+      🚀 อยากได้ฟีเจอร์เพิ่ม? อัปเกรด PRO →
+    </a>
+
+    <!-- DISCLAIMER BOX -->
+    <div
+      style="margin-top:18px;background:#fffbf0;border:1px solid #ffe58f;border-radius:10px;padding:12px 14px;max-width:290px;text-align:left;">
+      <div style="font-size:12px;font-weight:700;color:#d48806;margin-bottom:6px;">⚠️ ข้อจำกัดของข้อมูล</div>
+      <div style="font-size:11px;color:#7a5800;line-height:1.6;margin-bottom:8px;">
+        ระบบนี้วิเคราะห์จาก <b>Shopee เท่านั้น</b><br>
+        ยังไม่รวม: เทศกาล · กระแส TikTok · Search Trend · Affiliate คู่แข่ง
+      </div>
+      <div style="font-size:11px;color:#555;display:flex;flex-direction:column;gap:3px;">
+        <div>☐ <b>Sales Velocity</b> — ขาขึ้นหรือขาลง?</div>
+        <div>☐ <b>Review Velocity</b> — ใกล้ Saturate แล้วไหม?</div>
+        <div>☐ <b>Seasonal?</b> — ขายได้ตลอดปีหรือแค่ช่วงนี้?</div>
+        <div>☐ <b>TikTok/IG</b> — มีคนทำไปแล้วกี่คน?</div>
+        <div>☐ <b>Flash Sale</b> — บ่อยไหม? กระทบ commission</div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px; font-size:10px; color:#ccc; max-width:250px; text-align:center;">
+      * ข้อมูลวิเคราะห์จากสถิติเรียลไทม์เพื่อใช้ประกอบการตัดสินใจเท่านั้น ไม่ใช่การรับประกันรายได้
+    </div>
+  </div>
+
+  <!-- ====== PRODUCT LIST ====== -->
+  <div id="product-container" style="display:none;"></div>
+
+  <!-- ====== DETAIL VIEW (overlay) ====== -->
+  <div id="product-detail-container" class="product-detail-view" style="display:none;"></div>
+
+  <!-- ====== HELP & LOG PANEL (collapsible, slides up) ====== -->
+  <div id="help-log-panel" style="display:none; flex-direction:column; background:white; border-top:2px solid #ee4d2d; flex-shrink:0; max-height:220px; overflow:hidden;">
+    <!-- Tab Bar -->
+    <div style="display:flex; border-bottom:1px solid #f0f0f0; background:#fafafa; flex-shrink:0;">
+      <button id="tab-log-btn"
+        style="flex:1; height:32px; font-size:12px; font-weight:700; border:none; background:#ee4d2d; color:white; border-radius:0; cursor:pointer;">
+        📋 Log การสแกน
+      </button>
+      <button id="tab-guide-btn"
+        style="flex:1; height:32px; font-size:12px; font-weight:700; border:none; background:#fafafa; color:#666; border-radius:0; cursor:pointer;">
+        📖 คู่มือ
+      </button>
+    </div>
+    <!-- Log Content -->
+    <div id="tab-log-content" style="flex:1; overflow-y:auto; padding:8px 10px; font-size:11px; font-family:monospace; color:#444; line-height:1.7; min-height:0;">
+      <div id="log-placeholder" style="color:#bbb; text-align:center; padding:20px 0;">ยังไม่มี log — กด 🔥 สแกน เพื่อเริ่ม</div>
+    </div>
+    <!-- Guide Content -->
+    <div id="tab-guide-content" style="display:none; flex:1; overflow-y:auto; padding:10px 12px; font-size:12px; color:#333; line-height:1.9; min-height:0;">
+
+      <!-- วิธีใช้งาน -->
+      <div style="font-weight:700; color:#ee4d2d; margin-bottom:6px;">🚀 วิธีใช้งาน</div>
+      <div>1️⃣ <b>กรอกชื่อสินค้า</b> ในช่อง "ค้นหา" แล้วกด <b>GO</b></div>
+      <div>2️⃣ รอให้หน้า Shopee <b>โหลดเสร็จ</b> แล้วกลับมา</div>
+      <div>3️⃣ เลือก <b>จำนวนหน้า</b> (3/5) แล้วกด <b>🔥 สแกน</b></div>
+      <div>4️⃣ กด <b>🏆 TOP 5</b> เพื่อดูสินค้าแนะนำจาก AI</div>
+      <div>5️⃣ กด <b>CSV</b> เพื่อ export ข้อมูล</div>
+
+      <!-- คำเตือน -->
+      <div style="margin:8px 0; background:#fff3cd; border-radius:6px; padding:6px 8px; font-size:11px; color:#856404;">
+        ⏱️ <b>เว้น 5 นาที</b> ระหว่างการสแกนแต่ละรอบ — การสแกนบ่อยเกินไปอาจโดน CAPTCHA
+      </div>
+
+      <!-- เงื่อนไขนางฟ้า -->
+      <div style="font-weight:700; color:#ee4d2d; margin:8px 0 6px;">✨ เงื่อนไขคัดสินค้านางฟ้า 4 รูปแบบ</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+
+        <div style="background:#fff4f2; border:1px solid #fbd2cb; border-radius:6px; padding:7px;">
+          <div style="font-size:11px; font-weight:700; color:#ee4d2d; margin-bottom:3px;">🚀 ดาวรุ่ง พุ่งแรง</div>
+          <div style="font-size:10px; color:#555; line-height:1.6;">อายุ 30–180 วัน<br>ยอดขาย &gt; เฉลี่ย &times; 1.5<br><span style="color:#aaa;">→ ของใหม่ที่กำลังพุ่ง</span></div>
+        </div>
+
+        <div style="background:#fffde7; border:1px solid #ffe082; border-radius:6px; padding:7px;">
+          <div style="font-size:11px; font-weight:700; color:#f57f17; margin-bottom:3px;">💎 เพชรในตม</div>
+          <div style="font-size:10px; color:#555; line-height:1.6;">ร้านทั่วไป (ไม่ใช่ Mall)<br>ขาย &gt; 100 ชิ้น/เดือน + รีวิว &lt; 50<br><span style="color:#aaa;">→ ขายดีแต่ยังไม่ดัง</span></div>
+        </div>
+
+        <div style="background:#e3f2fd; border:1px solid #90caf9; border-radius:6px; padding:7px;">
+          <div style="font-size:11px; font-weight:700; color:#1565c0; margin-bottom:3px;">📦 นำเข้าไร้คู่แข่ง</div>
+          <div style="font-size:10px; color:#555; line-height:1.6;">รายได้ 30 วัน &gt; ฿100K<br>สินค้ามาจากต่างประเทศ<br><span style="color:#aaa;">→ ทำเงินสูง คู่แข่งน้อย</span></div>
+        </div>
+
+        <div style="background:#e8f5e9; border:1px solid #a5d6a7; border-radius:6px; padding:7px;">
+          <div style="font-size:11px; font-weight:700; color:#2e7d32; margin-bottom:3px;">🤑 กินยาวๆ</div>
+          <div style="font-size:10px; color:#555; line-height:1.6;">อายุ &gt; 365 วัน<br>ขาย &gt; 300 ชิ้น/เดือน + ดาว &ge; 4.8<br><span style="color:#aaa;">→ ขายได้ตลอดปี</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== BOTTOM TOOLBAR (always visible / locked) ====== -->
+  <div class="bottom-toolbar" id="bottom-toolbar" style="display:flex;">
+    <!-- Stats -->
+    <div style="flex:1; font-size:11px; color:#888; white-space:nowrap;">
+      🧚 <strong id="angel-count-bottom" style="color:#ee4d2d;">0</strong>
+      &nbsp;|&nbsp; <strong id="total-count-bottom">0</strong> รายการ
+    </div>
+    <!-- Export Buttons -->
+    <button id="export-csv-btn-bot" title="Export CSV"
+      style="height:28px; font-size:11px; padding:0 7px; background:white; border:1px solid #aaa; color:#555; border-radius:5px; cursor:pointer;">
+      CSV
+    </button>
+    <!-- Help/Log Toggle -->
+    <button id="help-log-toggle"
+      style="height:28px; font-size:11px; padding:0 8px; background:#f8f9fa; border:1px solid #ddd; color:#555; border-radius:5px; cursor:pointer; font-weight:700;">
+      📋 Log ▲
+    </button>
+    <!-- TOP 5 -->
+    <button id="listview-btn"
+      style="background:#ee4d2d; color:white; border:none; border-radius:6px; padding:0 10px; height:28px; font-size:12px; font-weight:700; cursor:pointer;">
+      🏆 TOP 5
+    </button>
+    <!-- Upgrade PRO -->
+    <a href="https://m.me/AffiliateAngelPro" target="_blank"
+      style="background:#c9a227; color:white; border-radius:6px; padding:0 10px; height:28px; font-size:12px; font-weight:700; text-decoration:none; display:flex; align-items:center; white-space:nowrap;">
+      ⚡ PRO
+    </a>
+  </div>
+
+
+
+  <script src="angel_picks.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
